@@ -630,10 +630,13 @@ window.__bdgE2E = async function () {
   btnByText('Normal lung function').click(); await wait(150);
   btnByText('0 exacerbations').click(); await wait(400);
   { const b = btnByText('Show all'); if (b) { b.click(); await wait(300); } }
+  const planDoses = () => [...document.querySelectorAll('[data-plan-dose]')].map(e => e.textContent);
+  log('Step 3 MART cards show the low dose, not the medium one', planDoses().length > 2 && planDoses().every(d => /^1 (puff|inhalation) BID \(low dose\) \+ 1 as needed$/.test(d)), planDoses());
   log('Track 1 Step 3 (low-dose MART, 12+): Symbicort 160/4.5 listed, children\'s 80/4.5 not', /^GINA Step 3/.test(stageText()) && planDrugs().includes('Symbicort Turbuhaler 160/4.5 mcg') && !planDrugs().some(n => /80\/4\.5/.test(n)), planDrugs());
   btnByText('Track 2').click(); await wait(200);
   btnByText('Symptoms 2 days/week or less').click(); await wait(400);
   { const b = btnByText('Show all'); if (b) { b.click(); await wait(300); } }
+  log('Track 2 Step 1 cards: low dose with each SABA use, no regular dose', planDoses().some(d => d === 'Each time SABA is taken (low dose)') && !planDoses().some(d => /BID/.test(d)), planDoses());
   log('Maintenance Guide lists no nebulisers (hospital use only)', !planDrugs().some(n => /Nebules|Respules/.test(n)), planDrugs());
   log('Track 2 Step 1 (low-dose ICS, 12+): Giona 200 listed, no nebulised budesonide', /^GINA Step 1/.test(stageText()) && planDrugs().includes('Giona Easyhaler 200 mcg') && !planDrugs().includes('Pulmicort Respules'), planDrugs());
   await esc();

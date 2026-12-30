@@ -999,6 +999,11 @@ const translations = {
     ventChangeAlt: "Consider changing to MDI + in-line spacer or a nebulizer",
     martApproved: "MART Approved",
     lowDose: "low Dose",
+    doseLevel: { low: "low dose", medium: "medium dose", high: "high dose" },
+    planDose: "Dose for this step",
+    planAsNeeded: (u) => `1 ${u} as needed`,
+    planPlusAsNeeded: " + 1 as needed",
+    planWithSaba: "Each time SABA is taken (low dose)",
     mediumDose: "medium Dose",
     highDose: "high Dose",
 
@@ -1107,7 +1112,7 @@ const translations = {
     asthmaMildSaba: "Mild: salbutamol 4 puffs by pMDI + spacer (or budesonide-formoterol 160/4.5, 2 puffs); repeat once after 30–60 min if needed. Moderate: 4–6 puffs (or 2.5 mg nebulised) up to 3 times, 20–30 min apart; if needed, add ipratropium 4 puffs (or 0.25 mg nebulised) with each salbutamol dose, up to 3 times.",
     asthmaMildCs: "Prednisolone 40–50 mg each morning for 5–7 days (adults); usually not needed for mild exacerbations.",
     asthmaMildOx: "If needed, titrate oxygen to O₂ Sat 92–95%.",
-    asthmaMildMart: "Continue maintenance dose, use ICS-formoterol as reliever (max up to 12 puffs/day).",
+    asthmaMildMart: "Continue maintenance dose, use ICS-formoterol as reliever (max up to 12 puffs/day; beclometasone-formoterol: 8 on the label).",
     avoidLabel: "Avoid:",
     asthmaAvoid: "Do not routinely order a chest X-ray or blood gases or give antibiotics; do not use sedatives. IV aminophylline or theophylline should not be used. Consider other causes (e.g. heart failure, upper-airway dysfunction, inhaled foreign body, pulmonary embolism). If anaphylaxis with asthma, give epinephrine first.",
     asthmaSevCrit: "Any of: unable to speak, drink or lie down; accessory muscle use; silent or quiet chest.",
@@ -1120,7 +1125,7 @@ const translations = {
     asthmaLtTitle: "Life-threatening: drowsy, confused, cyanosed or silent chest",
     asthmaLt: [
       "Call ICU or anaesthesia now.",
-      "Oxygen 100% by non-rebreather mask; IV access; monitor continuously.",
+      "Oxygen at once, titrated to O₂ Sat 92–95%; IV access; monitor continuously.",
       "Start at once: nebulised salbutamol + ipratropium, and systemic corticosteroid.",
       "IV magnesium sulfate 2 g over 20 min.",
       "Chest X-ray; consider blood gases; watch for SABA toxicity.",
@@ -1132,7 +1137,7 @@ const translations = {
     astDis4: "Adequate resources and support at home.",
     astDisAct: "Action: start or step up ICS-containing treatment: preferably Step 4 ICS-formoterol MART if ≥ 12 years, otherwise daily medium-dose ICS-LABA. Reliever as needed, not routinely. Continue oral CS if started. Check inhaler technique and adherence, give an interim written action plan and enough medication until follow-up, and follow up within 2–7 days. Consider early specialist referral after a hospital admission or repeated ED visits.",
     astAdm1: "Status 1 hour after starting treatment (e.g. unable to lie flat, poor lung function), or no response to initial bronchodilator.",
-    astAdm2: "Severe attack: needed resuscitation or rapid intervention, RR > 22/min, O₂ Sat < 95% (GINA: consider admission if < 92% on room air), final PEF < 50% predicted.",
+    astAdm2: "Makes admission more likely (weigh together; none is a cut-off on its own): needed resuscitation or rapid intervention, RR > 22/min, O₂ Sat < 95%, final PEF < 50% predicted. Consider admission if O₂ Sat < 92% on room air.",
     astAdm3: "Past severe attacks (intubation, admissions), recent unscheduled or ED visits needing oral steroids, or > 8 reliever puffs in the previous 24 h.",
     astAdm4: "Female sex, older age, socio-economic disadvantage; poor support or resources at home. Problems with adherence or close follow-up, or risk factors for asthma death.",
     astAdm5: "Still needs SABA more often than every 1–2 hours, or breathless 4–6 hours after systemic corticosteroids.",
@@ -1210,9 +1215,9 @@ const translations = {
     reasonInfrequent: "infrequent symptoms (2 days/week or less)",
     riskExac: (alone, track1) => `${alone ? 'An exacerbation in the last year does not raise the GINA step on its own, but it' : 'An exacerbation in the last year'} is a risk factor for future exacerbations: make sure treatment contains an ICS${track1 ? '' : ' (GINA prefers Track 1, with as-needed ICS-formoterol as the reliever)'}, give a written asthma action plan, and review more often than for lower-risk patients (GINA 2026).`,
     riskExacTitle: "Exacerbation risk",
-    martRec1: "As-needed low-dose ICS-formoterol only: 1 inhalation when needed (max 12 inhalations/day)",
-    martRec2: "Low-dose MART: ICS-formoterol 1 inhalation twice (or once) daily + 1 as needed (max 12 inhalations/day in total)",
-    martRec3: "Medium-dose MART: ICS-formoterol 2 inhalations twice daily + 1 as needed (max 12 inhalations/day in total)",
+    martRec1: "As-needed low-dose ICS-formoterol only: 1 inhalation when needed (max 12 inhalations/day; beclometasone-formoterol: 8 on the label)",
+    martRec2: "Low-dose MART: ICS-formoterol 1 inhalation twice (or once) daily + 1 as needed (max 12 inhalations/day in total; beclometasone-formoterol: 8 on the label)",
+    martRec3: "Medium-dose MART: ICS-formoterol 2 inhalations twice daily + 1 as needed (max 12 inhalations/day in total; beclometasone-formoterol: 8 on the label)",
     martRec5: "Medium-dose MART; consider add-on LAMA; refer for phenotypic assessment and biologics (anti-IgE, anti-IL5/5R, anti-IL4Rα, anti-TSLP); consider a trial of high-dose maintenance ICS-formoterol, limited to 3–6 months",
     convRec1: "Take low-dose ICS whenever SABA is taken (if ICS-SABA is available, use it as needed instead)",
     convRec2: "Daily low-dose maintenance ICS + as-needed SABA (or ICS-SABA if available)",
@@ -1630,6 +1635,11 @@ const translations = {
     ventChangeAlt: "พิจารณาเปลี่ยนเป็น MDI + spacer ในวงจร หรือ nebulizer",
     martApproved: "รองรับ MART",
     lowDose: "ขนาดต่ำ",
+    doseLevel: { low: "ขนาดต่ำ", medium: "ขนาดปานกลาง", high: "ขนาดสูง" },
+    planDose: "ขนาดยาในขั้นนี้",
+    planAsNeeded: (u) => `1 ${u === 'puff' ? 'พัฟ' : 'ครั้ง'} เมื่อมีอาการ`,
+    planPlusAsNeeded: " + 1 ครั้งเมื่อมีอาการ",
+    planWithSaba: "ทุกครั้งที่ใช้ SABA (ขนาดต่ำ)",
     mediumDose: "ขนาดปานกลาง",
     highDose: "ขนาดสูง",
 
@@ -1738,7 +1748,7 @@ const translations = {
     asthmaMildSaba: "ระดับเล็กน้อย: salbutamol 4 พัฟ ผ่าน pMDI + spacer (หรือ budesonide-formoterol 160/4.5 2 พัฟ) ซ้ำได้ 1 ครั้งหลัง 30–60 นาที ระดับปานกลาง: 4–6 พัฟ (หรือพ่นละออง 2.5 mg) ได้ถึง 3 ครั้ง ห่างกัน 20–30 นาที หากจำเป็นเพิ่ม ipratropium 4 พัฟ (หรือพ่นละออง 0.25 mg) พร้อม salbutamol แต่ละครั้ง ได้ถึง 3 ครั้ง",
     asthmaMildCs: "Prednisolone 40–50 mg ทุกเช้า 5–7 วัน (ผู้ใหญ่) โดยทั่วไปไม่จำเป็นในการกำเริบระดับเล็กน้อย",
     asthmaMildOx: "หากจำเป็น ให้ออกซิเจนโดยปรับเป้าหมาย O₂ Sat 92–95%",
-    asthmaMildMart: "ใช้ยา ICS-formoterol ขนาดเดิมต่อไป และใช้ยาตัวเดิมพ่นบรรเทาอาการ (สูงสุด 12 puffs/วัน)",
+    asthmaMildMart: "ใช้ยา ICS-formoterol ขนาดเดิมต่อไป และใช้ยาตัวเดิมพ่นบรรเทาอาการ (สูงสุด 12 puffs/วัน; beclometasone-formoterol 8 ตามฉลาก)",
     avoidLabel: "หลีกเลี่ยง:",
     asthmaAvoid: "ไม่ส่งเอกซเรย์ทรวงอก ไม่ตรวจก๊าซในเลือด และไม่ให้ยาปฏิชีวนะเป็นประจำ ห้ามใช้ยากล่อมประสาท ไม่ควรใช้ aminophylline หรือ theophylline ทางหลอดเลือดดำ พิจารณาสาเหตุอื่น (เช่น หัวใจล้มเหลว ความผิดปกติของทางเดินหายใจส่วนบน สำลักสิ่งแปลกปลอม ลิ่มเลือดอุดกั้นในปอด) หากมีภาวะแพ้รุนแรง (anaphylaxis) ร่วมกับหืด ให้ epinephrine ก่อน",
     asthmaSevCrit: "มีข้อใดข้อหนึ่ง: พูดไม่ได้ ดื่มน้ำไม่ได้ หรือนอนราบไม่ได้, ใช้กล้ามเนื้อช่วยหายใจ, ฟังปอดเสียงเบาหรือไม่ได้ยิน (silent chest)",
@@ -1751,7 +1761,7 @@ const translations = {
     asthmaLtTitle: "อันตรายถึงชีวิต: ซึม สับสน เขียว หรือ silent chest",
     asthmaLt: [
       "ตามทีม ICU หรือวิสัญญีทันที",
-      "ออกซิเจน 100% ผ่าน non-rebreather mask เปิดเส้นเลือดดำ และเฝ้าติดตามต่อเนื่อง",
+      "ให้ออกซิเจนทันที ปรับเป้าหมาย O₂ Sat 92–95% เปิดเส้นเลือดดำ และเฝ้าติดตามต่อเนื่อง",
       "เริ่มทันที: พ่นละออง salbutamol + ipratropium และให้สเตียรอยด์ชนิดกิน/ฉีด",
       "Magnesium sulfate 2 g ทางหลอดเลือดดำใน 20 นาที",
       "เอกซเรย์ทรวงอก พิจารณาตรวจก๊าซในเลือด เฝ้าระวังพิษจาก SABA",
@@ -1763,7 +1773,7 @@ const translations = {
     astDis4: "มีความพร้อมและผู้ช่วยเหลือที่บ้านเพียงพอ",
     astDisAct: "การปฏิบัติ: เริ่มหรือเพิ่มยาที่มี ICS โดยแนะนำ ICS-formoterol แบบ MART ขั้นที่ 4 หากอายุ ≥ 12 ปี หรือ ICS-LABA ขนาดปานกลางทุกวัน ใช้ยาบรรเทาอาการเมื่อมีอาการเท่านั้น ไม่ใช้เป็นประจำ กินสเตียรอยด์ต่อหากเริ่มแล้ว ตรวจเทคนิคการพ่นยาและการใช้ยาสม่ำเสมอ ให้แผนปฏิบัติการชั่วคราวเป็นลายลักษณ์อักษรและยาเพียงพอจนถึงวันนัด และนัดติดตามภายใน 2–7 วัน พิจารณาส่งต่อผู้เชี่ยวชาญเร็วหลังนอนโรงพยาบาลหรือมาห้องฉุกเฉินซ้ำ",
     astAdm1: "สภาพผู้ป่วย 1 ชั่วโมงหลังเริ่มรักษา (เช่น นอนราบไม่ได้ สมรรถภาพปอดต่ำ) หรือไม่ตอบสนองต่อยาขยายหลอดลมเบื้องต้น",
-    astAdm2: "กำเริบรุนแรง: ต้องกู้ชีพหรือรักษาเร่งด่วนเมื่อแรกรับ, อัตราหายใจ > 22 ครั้ง/นาที, O₂ Sat < 95% (GINA: พิจารณารับไว้หาก < 92% ในอากาศปกติ), PEF สุดท้าย < 50% ของค่าคาดการณ์",
+    astAdm2: "ข้อที่เพิ่มโอกาสต้องรับไว้ (พิจารณาร่วมกัน ไม่ใช้ข้อใดข้อเดียวตัดสิน): ต้องกู้ชีพหรือรักษาเร่งด่วน, อัตราหายใจ > 22 ครั้ง/นาที, O₂ Sat < 95%, PEF สุดท้าย < 50% ของค่าคาดการณ์ ควรพิจารณารับไว้หาก O₂ Sat < 92% ในอากาศปกติ",
     astAdm3: "เคยกำเริบรุนแรง (ใส่ท่อช่วยหายใจ นอนโรงพยาบาล) เคยมาห้องฉุกเฉิน/นอกนัดที่ต้องใช้สเตียรอยด์ชนิดกิน หรือใช้ยาบรรเทาอาการ > 8 พัฟใน 24 ชม. ที่ผ่านมา",
     astAdm4: "เพศหญิง อายุมาก ฐานะทางเศรษฐกิจด้อย หรือขาดผู้ดูแล/ทรัพยากรที่บ้าน มีปัญหาการใช้ยาสม่ำเสมอหรือการติดตามใกล้ชิด หรือมีปัจจัยเสี่ยงต่อการเสียชีวิตจากหืด",
     astAdm5: "ยังต้องใช้ SABA ถี่กว่าทุก 1–2 ชั่วโมง หรือยังเหนื่อยหลังได้สเตียรอยด์ชนิดกิน/ฉีดแล้ว 4–6 ชั่วโมง",
@@ -1871,9 +1881,9 @@ const translations = {
     reasonInfrequent: "อาการนานๆ ครั้ง (2 วัน/สัปดาห์ หรือน้อยกว่า)",
     riskExac: (alone, track1) => `${alone ? 'การกำเริบในปีที่ผ่านมาเพียงอย่างเดียวไม่ทำให้ขั้นการรักษาของ GINA สูงขึ้น แต่' : 'การกำเริบในปีที่ผ่านมา'}เป็นปัจจัยเสี่ยงต่อการกำเริบในอนาคต: ให้แน่ใจว่าการรักษามี ICS${track1 ? '' : ' (GINA แนะนำแนวทางที่ 1 โดยใช้ ICS-formoterol เป็นยาบรรเทาอาการ)'} ให้แผนปฏิบัติการโรคหืดเป็นลายลักษณ์อักษร และนัดติดตามบ่อยกว่าผู้ป่วยที่มีความเสี่ยงต่ำ (GINA 2026)`,
     riskExacTitle: "ความเสี่ยงต่อการกำเริบ",
-    martRec1: "ICS-formoterol ขนาดต่ำ เฉพาะเมื่อมีอาการ: สูด 1 ครั้งเมื่อมีอาการ (ไม่เกิน 12 ครั้ง/วัน)",
-    martRec2: "MART ขนาดต่ำ: ICS-formoterol สูด 1 ครั้ง วันละ 2 ครั้ง (หรือ 1 ครั้ง) + 1 ครั้งเมื่อมีอาการ (รวมไม่เกิน 12 ครั้ง/วัน)",
-    martRec3: "MART ขนาดปานกลาง: ICS-formoterol สูด 2 ครั้ง วันละ 2 ครั้ง + 1 ครั้งเมื่อมีอาการ (รวมไม่เกิน 12 ครั้ง/วัน)",
+    martRec1: "ICS-formoterol ขนาดต่ำ เฉพาะเมื่อมีอาการ: สูด 1 ครั้งเมื่อมีอาการ (ไม่เกิน 12 ครั้ง/วัน; beclometasone-formoterol ไม่เกิน 8 ตามฉลาก)",
+    martRec2: "MART ขนาดต่ำ: ICS-formoterol สูด 1 ครั้ง วันละ 2 ครั้ง (หรือ 1 ครั้ง) + 1 ครั้งเมื่อมีอาการ (รวมไม่เกิน 12 ครั้ง/วัน; beclometasone-formoterol ไม่เกิน 8 ตามฉลาก)",
+    martRec3: "MART ขนาดปานกลาง: ICS-formoterol สูด 2 ครั้ง วันละ 2 ครั้ง + 1 ครั้งเมื่อมีอาการ (รวมไม่เกิน 12 ครั้ง/วัน; beclometasone-formoterol ไม่เกิน 8 ตามฉลาก)",
     martRec5: "MART ขนาดปานกลาง พิจารณาเพิ่ม LAMA ส่งต่อผู้เชี่ยวชาญเพื่อประเมิน phenotype และยาชีววัตถุ (anti-IgE, anti-IL5/5R, anti-IL4Rα, anti-TSLP) พิจารณาทดลอง ICS-formoterol ขนาดสูงเป็นยาควบคุม ไม่เกิน 3–6 เดือน",
     convRec1: "พ่น ICS ขนาดต่ำทุกครั้งที่พ่น SABA (หากมี ICS-SABA ให้ใช้แทนเมื่อมีอาการ)",
     convRec2: "พ่น ICS ขนาดต่ำเป็นประจำทุกวัน + พ่น SABA เมื่อมีอาการ (หรือ ICS-SABA หากมี)",
@@ -2078,15 +2088,12 @@ const DoseRangeDisplay = ({ doseRange: rawDose, viewType = 'compact', isMart, ma
   ) : null;
 
   if (viewType === 'compact') {
-    const displayDose = isObject
-      ? (!rawDose.medium.includes('Not appropriate') ? doseRange.medium :
-         !rawDose.low.includes('Not appropriate') ? doseRange.low :
-         doseRange.high)
-      : doseRange.split('(')[0].trim();
+    const level = isObject ? ['medium', 'low', 'high'].find(k => !rawDose[k].includes('Not appropriate')) || 'high' : null;
+    const displayDose = isObject ? `${doseRange[level]} (${t.doseLevel[level]})` : doseRange.split('(')[0].trim();
 
     return (
       <div className={full ? 'flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0' : 'flex items-center gap-1.5'}>
-        <span className={`font-bold text-indigo-700 ${full ? 'leading-tight break-words min-w-0' : 'leading-none truncate max-w-[80px]'}`} title={displayDose}>{displayDose}</span>
+        <span className={`font-bold text-indigo-700 ${full || isObject ? 'leading-tight break-words min-w-0' : 'leading-none truncate max-w-[80px]'}`} title={displayDose}>{displayDose}</span>
         {martBadge}
       </div>
     );
@@ -2166,7 +2173,7 @@ const DoseRangeDisplay = ({ doseRange: rawDose, viewType = 'compact', isMart, ma
   );
 };
 
-const DeviceListSnippet = ({ med, getIcon, t, large = false, showHolder = false, holderRegions = ['th'] }) => {
+const DeviceListSnippet = ({ med, getIcon, t, large = false, showHolder = false, holderRegions = ['th'], planDose = null }) => {
   // main list rows leave the NLEM condition to the detail view; guide suggestions keep it
   const cond = large ? null : nlemConditionOf(med, t);
   const nameBlock = (
@@ -2197,7 +2204,9 @@ const DeviceListSnippet = ({ med, getIcon, t, large = false, showHolder = false,
     <div className={`flex flex-wrap items-center ${large ? 'gap-x-5 gap-y-1.5 md:flex-1 md:min-w-0 md:border-l md:pl-4' : 'gap-x-3 gap-y-1 sm:flex-grow sm:border-l sm:pl-3'} w-full ${large ? 'text-[11px] sm:text-xs' : 'text-[10px]'} border-slate-100`} data-list-details>
       {item(t.flow, <span className="font-bold text-cyan-700" data-flow>{flowText(med, t)}</span>)}
       {!large && item(t.exp, <span className="font-bold text-rose-600 truncate max-w-[60px]" title={expText(med, t)}>{expText(med, t)}</span>)}
-      {item(t.recDose, <DoseRangeDisplay doseRange={med.doseRange} viewType="compact" isMart={med.isMart} martMax={med.martMax} t={t} full={large} />)}
+      {planDose
+        ? <div className="flex flex-wrap items-baseline gap-x-1 min-w-0 max-w-full"><span className="text-slate-500">{t.planDose}:</span> <span className="font-bold text-indigo-700 break-words min-w-0" data-plan-dose>{planDose}</span></div>
+        : item(t.recDose, <DoseRangeDisplay doseRange={med.doseRange} viewType="compact" isMart={med.isMart} martMax={med.martMax} t={t} full={large} />)}
     </div>
   );
   const exacNote = exacNoteOf(med, t);
@@ -2378,6 +2387,19 @@ const getMutuallyExclusiveGroup = (groupTitle) => {
 };
 
 const changelogData = [
+  {
+    version: "v1.12.19",
+    date: "December 31, 2026",
+    features: [
+      "Maintenance and Follow-up Guides: each asthma inhaler card now shows the dose for the chosen GINA step (as needed, low or medium), not the product's medium dose.",
+      "Lists and table: the recommended dose now names its level (low, medium or high dose) and is no longer cut off.",
+      "Asthma MART maximum: beclometasone-formoterol is shown as 8 inhalations a day (label).",
+    ],
+    bugs: [
+      "Exacerbation Guide, asthma: life-threatening oxygen now targets O₂ Sat 92–95% (GINA 2026), replacing 100% oxygen.",
+      "Exacerbation Guide, asthma: O₂ Sat < 95% is shown as a factor that makes admission more likely, not as a rule to admit.",
+    ],
+  },
   {
     version: "v1.12.18",
     date: "December 24, 2026",
@@ -2873,6 +2895,17 @@ const APP_VERSION = changelogData[0].version;
 
 // Thai changelog, keyed by version (same order of features/bugs as changelogData)
 const CHANGELOG_TH = {
+ "v1.12.19": {
+  "features": [
+    "แนวทางยาควบคุมและติดตาม: การ์ดยาพ่นโรคหืดแสดงขนาดยาตามขั้น GINA ที่เลือก (เมื่อมีอาการ ขนาดต่ำ หรือปานกลาง) ไม่ใช่ขนาดปานกลางของยาทุกครั้ง",
+    "รายการและตาราง: ขนาดยาแนะนำระบุระดับ (ต่ำ ปานกลาง หรือสูง) และไม่ถูกตัดข้อความ",
+    "ขนาดสูงสุดของ MART: beclometasone-formoterol แสดง 8 ครั้งต่อวัน (ตามฉลาก)"
+  ],
+  "bugs": [
+    "แนวทางการกำเริบ โรคหืด: กรณีอันตรายถึงชีวิต ให้ออกซิเจนโดยมีเป้าหมาย O₂ Sat 92–95% (GINA 2026) แทนออกซิเจน 100%",
+    "แนวทางการกำเริบ โรคหืด: O₂ Sat < 95% แสดงเป็นปัจจัยที่เพิ่มโอกาสต้องรับไว้ ไม่ใช่เกณฑ์รับไว้"
+  ]
+ },
  "v1.12.18": {
   "features": [
     "บนโทรศัพท์: ตัวอักษรใหญ่ขึ้น (อย่างน้อย 12 px และ 11 px บนปุ่มคู่มือหกปุ่ม) และปุ่มค้นหา เรียงลำดับ มุมมอง ตัวกรอง เลือก รายละเอียด และข้อควรระวังใหญ่ขึ้น แท็บเล็ต คอมพิวเตอร์ และใบแนะนำผู้ป่วยที่พิมพ์ไม่เปลี่ยน",
@@ -6626,7 +6659,7 @@ const FollowUpModal = ({ lang, t, regionData, onClose, current = [] }) => {
                   <div className="font-extrabold text-violet-800">{step === 5 ? c.atStep5 : c.toStep(nxt)}</div>
                   <p className="text-sm text-slate-700 mt-1">{stepRecText(t, track, nxt)}</p>
                 </div>
-                {upPlan && upPlan.controllers.length > 0 && (<div>{label(c.devicesTitle)}<PlanDrugList key={`fu-${track}-${nxt}`} list={upPlan.controllers} t={t} /></div>)}
+                {upPlan && upPlan.controllers.length > 0 && (<div>{label(c.devicesTitle)}<PlanDrugList key={`fu-${track}-${nxt}`} list={upPlan.controllers} t={t} step={nxt} track1={track === 1} /></div>)}
                 {upPlan && upPlan.relievers.length > 0 && (<div>{label(c.relieversTitle)}<PlanDrugList key={`fur-${track}-${nxt}`} list={upPlan.relievers} t={t} initial={2} /></div>)}
                 {list([track === 2 && c.track1Tip, c.shortTerm, (step === 4 || step === 5) && c.referNote, exac && c.exacReview, c.reviewAfterChange].filter(Boolean))}
               </>)}
@@ -8020,14 +8053,26 @@ const asthmaPlanDevices = (step, track1, list) => {
   return { controllers: controllers.filter(noNeb), relievers: relievers.filter(noNeb) };
 };
 
+// The dose a plan card shows: the regimen for this GINA step and track, never the product's default level.
+const planDoseText = (med, step, track1, t) => {
+  if (!med.class.includes('ICS') || typeof med.doseRange !== 'object') return null;
+  if (!track1 && step === 1) return t.planWithSaba;
+  const unit = /puff/.test(Object.values(med.doseRange).join(' ')) ? 'puff' : 'inhalation';
+  if (track1 && step <= 2) return t.planAsNeeded(unit);
+  const wanted = step === 5 ? ['medium', 'high'] : step === 4 || (!track1 && step === 3 && med.class === 'ICS') ? ['medium'] : ['low'];
+  const level = wanted.find(lv => icsLevels(med).includes(lv));
+  if (!level) return null;
+  return `${doseText(med.doseRange[level], t)} (${t.doseLevel[level]})${track1 ? t.planPlusAsNeeded : ''}`;
+};
+
 const rankForPlan = (a, b) => nlemRankOf(a) - nlemRankOf(b) || (a.priceLevel ?? 9) - (b.priceLevel ?? 9) || a.marketName.localeCompare(b.marketName);
 
-const PlanDrugList = ({ list, t, initial = 3 }) => {
+const PlanDrugList = ({ list, t, initial = 3, step = null, track1 = false }) => {
   const [expanded, setExpanded] = useState(false);
   const shown = expanded ? list : list.slice(0, initial);
   return (
     <div className="flex flex-col gap-3">
-      {shown.map(med => <DeviceListSnippet key={med.id} med={med} getIcon={getIcon} t={t} />)}
+      {shown.map(med => <DeviceListSnippet key={med.id} med={med} getIcon={getIcon} t={t} planDose={step ? planDoseText(med, step, track1, t) : null} />)}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
         <span>{t.planRankNote}</span>
         {list.length > initial && (
@@ -9029,9 +9074,11 @@ function App() {
     let relievers = [];
     let isMartTrack = false;
     let riskNote = null;
+    let step = null; // asthma only
 
     if (wizardDisease === 'Asthma') {
       const calculatedStep = ginaStep(wizardSeverity);
+      step = calculatedStep;
       const severityReason = [null, t.reasonInfrequent, t.reasonModerate, t.reasonFrequent, t.reasonSevere][calculatedStep];
 
       // GINA Track 1 collapses Steps 1 and 2 into a single treatment box.
@@ -9097,7 +9144,7 @@ function App() {
     // Nebulisers are used in hospital only, so the maintenance plan lists inhalers only (author decision).
     controllers = controllers.filter(d => d.type !== 'Nebulizer');
     relievers = relievers.filter(d => d.type !== 'Nebulizer');
-    return { stage, severityRationale, drugRecommendation, isMartTrack, controllers, relievers, riskNote };
+    return { stage, step, severityRationale, drugRecommendation, isMartTrack, controllers, relievers, riskNote };
   };
 
   // derived state - automatically calculated on the fly when dependencies are met
@@ -9748,7 +9795,7 @@ function App() {
                            <Sparkles className="w-4 h-4 text-amber-500" /> {t.recMart}
                         </h4>
                         {calculatedPlan.controllers.length > 0 ? (
-                          <PlanDrugList key={`mart-${calculatedPlan.stage}`} list={calculatedPlan.controllers} t={t} />
+                          <PlanDrugList key={`mart-${calculatedPlan.stage}`} list={calculatedPlan.controllers} t={t} step={calculatedPlan.step} track1={calculatedPlan.isMartTrack} />
                         ) : (
                           <p className="text-slate-500 text-sm italic p-4 bg-slate-50 rounded-xl border border-slate-100">{t.noMart}</p>
                         )}
@@ -9760,7 +9807,7 @@ function App() {
                              <ShieldPlus className="w-4 h-4 text-indigo-500" /> {t.recMaint}
                           </h4>
                           {calculatedPlan.controllers.length > 0 ? (
-                            <PlanDrugList key={`maint-${calculatedPlan.stage}`} list={calculatedPlan.controllers} t={t} />
+                            <PlanDrugList key={`maint-${calculatedPlan.stage}`} list={calculatedPlan.controllers} t={t} step={calculatedPlan.step} track1={calculatedPlan.isMartTrack} />
                           ) : (
                             <p className="text-slate-500 text-sm italic p-4 bg-slate-50 rounded-xl border border-slate-100">{t.noMaint}</p>
                           )}
@@ -9771,7 +9818,7 @@ function App() {
                              <ActivityIcon className="w-4 h-4 text-orange-500" /> {t.recRescue}
                           </h4>
                           {calculatedPlan.relievers.length > 0 ? (
-                            <PlanDrugList key={`rel-${calculatedPlan.stage}`} list={calculatedPlan.relievers} t={t} />
+                            <PlanDrugList key={`rel-${calculatedPlan.stage}`} list={calculatedPlan.relievers} t={t} step={calculatedPlan.step} track1={calculatedPlan.isMartTrack} />
                           ) : (
                             <p className="text-slate-500 text-sm italic">{t.noRescue}</p>
                           )}
