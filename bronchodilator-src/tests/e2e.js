@@ -211,7 +211,7 @@ window.__bdgE2E = async function () {
   const disc = document.getElementById('disclaimer-heading');
   log('disclaimer section with 5 points', disc && disc.parentElement.querySelectorAll('li').length === 5, '');
   log('header links to disclaimer', !!document.querySelector('header a[href="#disclaimer-heading"]'), '');
-  log('references collapsed by default', !document.getElementById('refs-list') && document.getElementById('refs-heading').textContent.includes('(25)'), '');
+  log('references collapsed by default', !document.getElementById('refs-list') && document.getElementById('refs-heading').textContent.includes('(28)'), '');
   { const db = document.querySelector('[data-donate-btn]'); db.click(); await wait(400);
     const dm = document.querySelector('[data-donate-modal]'), img = dm && dm.querySelector('[data-donate-qr]');
     if (img && !img.complete) await new Promise(r => { img.onload = r; img.onerror = r; setTimeout(r, 2000); });
@@ -221,9 +221,9 @@ window.__bdgE2E = async function () {
     db.click(); await wait(300); document.querySelector('[data-donate-modal] button[aria-label="Close"]').click(); await wait(300);
     log('Close button and backdrop close the donate pop-up', !document.querySelector('[data-donate-modal]'), ''); }
   document.querySelector('#refs-heading button').click(); await wait(250);
-  log('25 references listed when opened', document.querySelectorAll('#refs-list ol > li').length === 25, '');
+  log('28 references listed when opened', document.querySelectorAll('#refs-list ol > li').length === 28, '');
   { const ids = REF_GROUPS.flatMap(g => g.keys), keys = REFERENCES.map(r => r.key); const gt = [...document.querySelectorAll('[data-ref-group-title]')].map(h => h.textContent.trim()); const nums = [...document.querySelectorAll('#refs-list ol > li > span:first-child')].map(x => x.textContent.trim()).join();
-    log('references grouped by topic: every reference in exactly one group, 6 headings with counts, numbered 1 to 25 straight through', ids.length === keys.length && new Set(ids).size === ids.length && keys.every(k => ids.includes(k)) && gt.length === 6 && gt[0] === 'Guidelines (3)' && nums === Array.from({ length: 25 }, (_, i) => (i + 1) + '.').join(), [gt.join(' | '), ids.length]); }
+    log('references grouped by topic: every reference in exactly one group, 6 headings with counts, numbered 1 to 28 straight through', ids.length === keys.length && new Set(ids).size === ids.length && keys.every(k => ids.includes(k)) && gt.length === 6 && gt[0] === 'Guidelines (4)' && nums === Array.from({ length: 28 }, (_, i) => (i + 1) + '.').join(), [gt.join(' | '), ids.length]); }
   document.querySelector('#refs-heading button').click(); await wait(200);
 
   // --- One drug selected: Patient Sheet + Equivalent Drugs
@@ -544,6 +544,7 @@ window.__bdgE2E = async function () {
   log('asthma exacerbation: expected products listed', ['Ventolin Evohaler 100 mcg', 'Bricanyl Turbuhaler', 'Salbutamol Nebules 2.5 mg', 'Pulmicort Respules', 'Flixotide Evohaler 125 mcg', 'Symbicort Turbuhaler 160/4.5 mcg', 'Berodual Nebules / Drops'].every(n => ex.includes(n)), ex);
   log('asthma exacerbation: controller line, GINA avoid points and home-resources discharge criterion', /Start or step up ICS-containing treatment/.test(document.body.innerText) && /do not use sedatives/.test(document.body.innerText) && /Adequate resources and support at home/.test(document.body.innerText), '');
   btnByText('COPD (GOLD 2027)').click(); await wait(400);
+  { const d = [...document.querySelectorAll('[data-copd-doses]')]; log('COPD exacerbation: salbutamol and ipratropium doses on both cards', d.length === 2 && d.every(x => /2\.5–5 mg/.test(x.textContent) && /0\.5 mg/.test(x.textContent) && /4–6 puffs/.test(x.textContent)), d.length); }
   ex = modalDrugNames();
   { const [m, sv] = exLists(); const a = exCheck('copdMild', m), b = exCheck('copdSevere', sv);
     log('COPD groups follow the text: SABA, SABA + SAMA, SAMA, nebulised budesonide (mild-moderate and severe)', a.keys === 'saba,sabaSama,sama,icsNeb' && b.keys === 'saba,sabaSama,sama,icsNeb' && a.ok && b.ok, { a, b });

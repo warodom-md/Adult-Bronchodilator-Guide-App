@@ -1171,6 +1171,13 @@ const translations = {
     // Exac Details - COPD
     copdMildCrit: "GOLD 2027 (Rome) mild: dyspnoea VAS < 5, RR < 24/min, HR < 95/min, SpO₂ ≥ 92% on air (or usual O₂) with a fall ≤ 3% if known, CRP < 10 mg/L if available. Moderate: at least 3 of VAS ≥ 5, RR ≥ 24, HR ≥ 95, SpO₂ < 92% and/or a fall > 3%, CRP ≥ 10. No signs of acute respiratory failure.",
     copdMildSaba: "SABA +/- SAMA only.",
+    copdDoseTitle: "Bronchodilator doses in the emergency room",
+    copdDoses: [
+      "pMDI + spacer: SABA ± SAMA 4–6 puffs, or nebulised, every 20 min in the first hour; then every 2–4 h as symptoms improve (Thai COPD guideline 2022).",
+      "Nebulised salbutamol: 2.5–5 mg per dose (UK label: usually up to 4 times a day; up to 40 mg a day only under hospital supervision).",
+      "Nebulised ipratropium: 0.5 mg per dose (UK label, acute bronchospasm; repeat until stable; more than 2 mg a day needs medical supervision).",
+      "The Thai guideline gives no mg doses; those above are from the product labels.",
+    ],
     copdMildMod: "SABA ± SAMA + oral corticosteroid (prednisone 40 mg daily) for 5 days.",
     copdMildModAlt: "GOLD: nebulised budesonide may be a suitable alternative to oral corticosteroids in some patients.",
     copdMildAbx: "Indicated with purulent sputum, a prior positive sputum culture, or need for mechanical ventilation (invasive or NIV); 5 days.",
@@ -1807,6 +1814,13 @@ const translations = {
     // Exac Details - COPD (Thai)
     copdMildCrit: "GOLD 2027 (Rome) ระดับเล็กน้อย: ความเหนื่อย VAS < 5, RR < 24/นาที, HR < 95/นาที, SpO₂ ≥ 92% ขณะหายใจอากาศปกติ (หรือออกซิเจนที่ใช้ประจำ) และลดลง ≤ 3% หากทราบค่าเดิม, CRP < 10 mg/L หากตรวจได้ ระดับปานกลาง: มีอย่างน้อย 3 ข้อจาก VAS ≥ 5, RR ≥ 24, HR ≥ 95, SpO₂ < 92% และ/หรือลดลง > 3%, CRP ≥ 10 ไม่มีภาวะระบบหายใจล้มเหลวเฉียบพลัน",
     copdMildSaba: "พ่น SABA +/- SAMA เท่านั้น",
+    copdDoseTitle: "ขนาดยาขยายหลอดลมที่ห้องฉุกเฉิน",
+    copdDoses: [
+      "pMDI ร่วมกับ spacer: SABA ± SAMA 4–6 พัฟ หรือพ่นละออง ทุก 20 นาทีในชั่วโมงแรก จากนั้นทุก 2–4 ชั่วโมงเมื่ออาการดีขึ้น (แนวทาง COPD ของไทย พ.ศ. 2565)",
+      "Salbutamol พ่นละออง: ครั้งละ 2.5–5 mg (ฉลากสหราชอาณาจักร: ปกติไม่เกินวันละ 4 ครั้ง; ให้ได้ถึงวันละ 40 mg เฉพาะภายใต้การดูแลในโรงพยาบาล)",
+      "Ipratropium พ่นละออง: ครั้งละ 0.5 mg (ฉลากสหราชอาณาจักร กรณีหลอดลมตีบเฉียบพลัน; พ่นซ้ำได้จนอาการคงที่; เกินวันละ 2 mg ต้องมีแพทย์ดูแล)",
+      "แนวทางของไทยไม่ได้ระบุขนาดเป็น mg ขนาดข้างต้นมาจากฉลากยา",
+    ],
     copdMildMod: "พ่น SABA ± SAMA + กินสเตียรอยด์ (prednisone 40 mg/วัน) 5 วัน",
     copdMildModAlt: "GOLD: การพ่น budesonide แบบละอองอาจใช้แทนสเตียรอยด์ชนิดกินได้ในผู้ป่วยบางราย",
     copdMildAbx: "มีข้อบ่งชี้เมื่อเสมหะเป็นหนอง เคยเพาะเชื้อจากเสมหะขึ้น หรือต้องใช้เครื่องช่วยหายใจ (ใส่ท่อหรือ NIV) ให้ 5 วัน",
@@ -2388,6 +2402,15 @@ const getMutuallyExclusiveGroup = (groupTitle) => {
 
 const changelogData = [
   {
+    version: "v1.12.20",
+    date: "January 1, 2027",
+    features: [
+      "Exacerbation Guide, COPD: salbutamol and ipratropium doses added for the emergency room (Thai COPD guideline 2022 for interval and puffs; UK product labels for nebulised mg doses).",
+      "References: Thai COPD guideline 2022 and the two UK labels added.",
+    ],
+    bugs: [],
+  },
+  {
     version: "v1.12.19",
     date: "December 31, 2026",
     features: [
@@ -2895,6 +2918,13 @@ const APP_VERSION = changelogData[0].version;
 
 // Thai changelog, keyed by version (same order of features/bugs as changelogData)
 const CHANGELOG_TH = {
+ "v1.12.20": {
+  "features": [
+    "แนวทางการกำเริบ COPD: เพิ่มขนาดยา salbutamol และ ipratropium ที่ห้องฉุกเฉิน (ความถี่และจำนวนพัฟจากแนวทาง COPD ของไทย พ.ศ. 2565 ขนาด mg ชนิดพ่นละอองจากฉลากยาของสหราชอาณาจักร)",
+    "เอกสารอ้างอิง: เพิ่มแนวทาง COPD ของไทย พ.ศ. 2565 และฉลากยาสหราชอาณาจักร 2 รายการ"
+  ],
+  "bugs": []
+ },
  "v1.12.19": {
   "features": [
     "แนวทางยาควบคุมและติดตาม: การ์ดยาพ่นโรคหืดแสดงขนาดยาตามขั้น GINA ที่เลือก (เมื่อมีอาการ ขนาดต่ำ หรือปานกลาง) ไม่ใช่ขนาดปานกลางของยาทุกครั้ง",
@@ -7125,6 +7155,9 @@ const REFERENCES = [
   { key: 'laube', cite: 'Laube BL, Janssens HM, de Jongh FHC, Devadason SG, Dhand R, Diot P, Everard ML, Horvath I, Navalesi P, Voshaar T, Chrystyn H. What the pulmonary specialist should know about the new inhalation therapies. Eur Respir J. 2011;37(6):1308–1331.', url: 'https://doi.org/10.1183/09031936.00166410' },
   { key: 'wu', cite: 'Wu Y, Zhang J. Standardized inhalation capability assessment: a key to optimal inhaler selection for inhalation therapy. J Transl Intern Med. 2023;11(1):26–29.', url: 'https://doi.org/10.2478/jtim-2022-0073' },
   { key: 'fda', cite: 'สำนักงานคณะกรรมการอาหารและยา. ระบบค้นหาข้อมูลผลิตภัณฑ์ยา (accessed 7 October 2026).', url: 'https://pertento.fda.moph.go.th/FDA_SEARCH_DRUG/SEARCH_DRUG/FRM_SEARCH_DRUG.aspx' },
+  { key: 'tstcopd', cite: 'Thoracic Society of Thailand. Guideline for the diagnosis and treatment of chronic obstructive pulmonary disease (in Thai), B.E. 2565 (2022).', url: 'https://www.tst.or.th/wp-content/uploads/2023/02/%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A7%E0%B8%B4%E0%B8%99%E0%B8%B4%E0%B8%88%E0%B8%89%E0%B8%B1%E0%B8%A2%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%82%E0%B8%A3%E0%B8%84%E0%B8%9B%E0%B8%AD%E0%B8%94%E0%B8%AD%E0%B8%B8%E0%B8%94%E0%B8%81%E0%B8%B1%E0%B9%89%E0%B8%99%E2%80%8B.pdf' },
+  { key: 'salbneb', cite: 'Salbutamol 2 mg/ml nebuliser solution. Summary of Product Characteristics, section 4.2 (emc, UK).', url: 'https://www.medicines.org.uk/emc/product/10257/smpc' },
+  { key: 'ipraneb', cite: 'Atrovent UDVs (ipratropium) nebuliser solution. Summary of Product Characteristics, section 4.2 (emc, UK).', url: 'https://www.medicines.org.uk/emc/product/8028/smpc' },
   { key: 'bts', cite: "O'Driscoll BR, Howard LS, Earis J, Mak V; British Thoracic Society Emergency Oxygen Guideline Group. BTS guideline for oxygen use in adults in healthcare and emergency settings. Thorax. 2017;72(Suppl 1):ii1–ii90.", url: 'https://doi.org/10.1136/thoraxjnl-2016-209729' },
   { key: 'labels', cite: 'US FDA drug labels (openFDA, Drugs@FDA); UK Summaries of Product Characteristics (electronic medicines compendium); EMA European public assessment reports; HPRA (Ireland) SmPCs (accessed 8 October 2026).', url: 'https://open.fda.gov/apis/drug/label/' },
   { key: 'cat', cite: 'Jones PW, Harding G, Berry P, Wiklund I, Chen WH, Kline Leidy N. Development and first validation of the COPD Assessment Test. Eur Respir J. 2009;34(3):648–654.' },
@@ -7136,10 +7169,10 @@ const REFERENCES = [
 
 // Topic groups for the References list; the list shows them in this order, numbered 1..n straight through.
 const REF_GROUPS = [
-  { id: 'guidelines', en: 'Guidelines', th: 'แนวทางเวชปฏิบัติ', keys: ['gina', 'gold', 'bts'] },
+  { id: 'guidelines', en: 'Guidelines', th: 'แนวทางเวชปฏิบัติ', keys: ['gina', 'gold', 'tstcopd', 'bts'] },
   { id: 'thai', en: 'Thai drug lists, registers and product information', th: 'บัญชียา ทะเบียนยา และข้อมูลผลิตภัณฑ์', keys: ['nlem', 'refprice', 'fda', 'labels', 'spc'] },
   { id: 'dpi', en: 'Dry-powder inhalers and inspiratory flow', th: 'ยาสูดผงแห้งและแรงสูด', keys: ['weers', 'grant', 'haikarainen', 'corradi', 'ghosh', 'clark', 'mahler', 'wu'] },
-  { id: 'use', en: 'Choosing and using inhalers', th: 'การเลือกและการใช้ยาสูด', keys: ['laube', 'usmani'] },
+  { id: 'use', en: 'Choosing and using inhalers', th: 'การเลือกและการใช้ยาสูด', keys: ['laube', 'usmani', 'salbneb', 'ipraneb'] },
   { id: 'vent', en: 'Inhalers on a ventilator', th: 'ยาสูดกับเครื่องช่วยหายใจ', keys: ['dhand', 'fang', 'mehri', 'ke', 'hsiao'] },
   { id: 'scores', en: 'Symptom scores', th: 'แบบประเมินอาการ', keys: ['cat', 'mmrc'] },
 ];
@@ -8292,6 +8325,10 @@ const ExacGuideModal = ({ t, lang, tab, setTab, rxData, onClose }) => (
                            <li><span className="font-bold">Antibiotics:</span> {t.copdMildAbx}</li>
                            <li><span className="font-bold">Oxygen:</span> {t.copdMildOx}</li>
                        </ul>
+                       <div className="mb-4 rounded-lg border border-sky-200 bg-sky-50 p-2.5 text-xs text-slate-700" data-copd-doses>
+                           <div className="font-bold text-sky-800 mb-1">{t.copdDoseTitle}</div>
+                           <ul className="list-disc pl-4 space-y-1">{t.copdDoses.map((x, i) => <li key={i}>{x}</li>)}</ul>
+                       </div>
                        <div className="mt-auto flex flex-col gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{t.recDevices}</span>
                            <ExacDeviceGroups rule="copdMild" list={exacDevices('copdMild', 'COPD', rxData)} t={t} />
@@ -8313,6 +8350,10 @@ const ExacGuideModal = ({ t, lang, tab, setTab, rxData, onClose }) => (
                            <li><span className="font-bold">Ventilation:</span> {t.copdSevVent}</li>
                            <li><span className="font-bold">{t.copdSevAlsoLabel}</span> {t.copdSevAlso}</li>
                        </ul>
+                       <div className="mb-4 rounded-lg border border-sky-200 bg-sky-50 p-2.5 text-xs text-slate-700" data-copd-doses>
+                           <div className="font-bold text-sky-800 mb-1">{t.copdDoseTitle}</div>
+                           <ul className="list-disc pl-4 space-y-1">{t.copdDoses.map((x, i) => <li key={i}>{x}</li>)}</ul>
+                       </div>
                        <div className="mt-auto flex flex-col gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{t.recDevices}</span>
                            <ExacDeviceGroups rule="copdSevere" list={exacDevices('copdSevere', 'COPD', rxData)} t={t} />
