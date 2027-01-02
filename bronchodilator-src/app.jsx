@@ -2406,8 +2406,7 @@ const changelogData = [
     date: "January 1, 2027",
     features: [
       "Exacerbation Guide, COPD: salbutamol and ipratropium doses added for the emergency room (Thai COPD guideline 2022 for interval and puffs; UK product labels for nebulised mg doses).",
-      "References: Thai COPD guideline 2022 and the two UK labels added.",
-    ],
+      "References: Thai COPD guideline 2022 and the two UK labels added.","The title header now has a soft colour for the app’s topic."],
     bugs: [],
   },
   {
@@ -2921,8 +2920,7 @@ const CHANGELOG_TH = {
  "v1.12.20": {
   "features": [
     "แนวทางการกำเริบ COPD: เพิ่มขนาดยา salbutamol และ ipratropium ที่ห้องฉุกเฉิน (ความถี่และจำนวนพัฟจากแนวทาง COPD ของไทย พ.ศ. 2565 ขนาด mg ชนิดพ่นละอองจากฉลากยาของสหราชอาณาจักร)",
-    "เอกสารอ้างอิง: เพิ่มแนวทาง COPD ของไทย พ.ศ. 2565 และฉลากยาสหราชอาณาจักร 2 รายการ"
-  ],
+    "เอกสารอ้างอิง: เพิ่มแนวทาง COPD ของไทย พ.ศ. 2565 และฉลากยาสหราชอาณาจักร 2 รายการ","หัวข้อแอปมีพื้นสีอ่อนตามหมวดของแอปแล้ว"],
   "bugs": []
  },
  "v1.12.19": {
